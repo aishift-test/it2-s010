@@ -380,23 +380,17 @@ body {
 
 /* ---------- 3. About ---------- */
 
-.photo-round {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
+/* Round photo at the top of each case study card. */
+.case-photo {
+  display: block;
   width: 96px;
   height: 96px;
-  margin: 0 auto 18px;
+  margin: 0 auto 14px;
   border: 2px solid var(--gold);
   border-radius: 50%;
   background: #e7e4db;
-  color: #9aa0ae;
-  font-size: 11px;
+  object-fit: cover;
 }
-
-.photo-round .icon { width: 42px; height: 42px; }
 
 /* The About section. On a wide screen the photo sits on the left and the
    words on the right. On a phone they stack, photo first. */
@@ -470,8 +464,6 @@ body {
   padding: 28px 22px;
   text-align: center;
 }
-
-.case .photo-round { margin-bottom: 14px; }
 
 .case-name {
   margin: 0 0 10px;
