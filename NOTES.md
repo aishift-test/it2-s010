@@ -1,7 +1,7 @@
 # My project notes
 
-- What: a static website (HTML, CSS, JavaScript) for the hackathon.
-- Done: setup check file `SETUP-OK.md` created.
-- Next: build the landing page in `index.html` from the `brief/` files.
-- Live page: https://aishift-test.github.io/it2-s010/
-- Note: no `index.html` yet, so the live link will show nothing until we build it.
+- What: the Day 1 landing page for "Breakthrough Author Live", in the folder `landing-page/`.
+- Done: the whole page is built — `index.html`, `styles.css`, `script.js` — with all 11 sections from the brief.
+- Done: phone-first design, dark navy and gold, matching `brief/landing-page-sample.jpg`.
+- Next: check the live page on a phone, then fix or change anything that looks wrong.
+- Note: the landing page is the current project. A second project of your own can start later in `my-project/`.
