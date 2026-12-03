@@ -397,7 +397,7 @@ body {
    big screen. */
 .about-grid {
   display: grid;
-  grid-template-columns: 100px 1fr;
+  grid-template-columns: 36% 1fr;
   gap: 16px;
   align-items: center;
 }
@@ -409,8 +409,8 @@ body {
   height: auto;
   aspect-ratio: 1 / 1;
   margin: 0;
-  border: 2px solid rgba(201, 169, 79, .6);
-  border-radius: 18px;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
   object-fit: cover;
 }
 
@@ -913,9 +913,9 @@ body {
   .section { padding: 84px 0; }
   .hero { padding: 64px 0 56px; }
 
-  /* About: the photo column gets wider on a big screen */
+  /* About: same 36% / 64% split as the reference page, just more breathing room */
   .about-grid {
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 36% 1fr;
     gap: 46px;
   }
 
