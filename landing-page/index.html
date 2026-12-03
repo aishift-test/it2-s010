@@ -90,10 +90,17 @@
         <span>108 Bestsellers and Counting</span>
       </p>
 
-      <button class="video" type="button" data-message="The free training video goes here. About 15 minutes, plays muted with captions.">
-        <span class="video-play"><svg class="icon"><use href="#i-play"/></svg></span>
-        <span class="video-label">Watch the Free Training</span>
-      </button>
+      <div class="video-box">
+        <video class="promo" id="promoVideo" poster="promo-poster.jpg" preload="metadata" playsinline muted controls>
+          <source src="promo.mp4" type="video/mp4">
+          <track kind="captions" src="promo-captions.vtt" srclang="en" label="English" default>
+          Sorry, your browser cannot play this video.
+        </video>
+        <button class="video-cover" id="videoPlay" type="button" aria-label="Play the video">
+          <span class="video-play"><svg class="icon"><use href="#i-play"/></svg></span>
+          <span class="video-label">Watch the Free Training</span>
+        </button>
+      </div>
 
       <a class="btn" href="#join" data-message="This is a demo page, so no payment is taken. On the real page this button opens the checkout.">Join the Challenge — $47</a>
 
