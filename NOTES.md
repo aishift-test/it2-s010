@@ -5,5 +5,6 @@
 - Done: phone-first design, dark navy and gold, matching `brief/landing-page-sample.jpg`.
 - Done: the name on the page is now Keith Monteiro, and Keith's photo is in the About section.
 - Done: a 20-second promo video plays in the hero box, with captions, and a gold play button.
+- Done: in the About section the photo is on the left and the words are on the right.
 - Next: look at the live page on a phone, then change anything that looks wrong.
 - Note: the landing page is the current project. A second project of your own can start later in `my-project/`.

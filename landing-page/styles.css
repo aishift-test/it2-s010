@@ -398,13 +398,19 @@ body {
 
 .photo-round .icon { width: 42px; height: 42px; }
 
-/* The real photo in the About section.
-   object-fit: cover keeps it square without squashing it. */
+/* The About section. On a wide screen the photo sits on the left and the
+   words on the right. On a phone they stack, photo first. */
+.about-grid {
+  display: grid;
+  gap: 26px;
+}
+
+/* The real photo. object-fit: cover keeps it square without squashing it. */
 .about-photo {
   display: block;
   width: clamp(150px, 44vw, 210px);
   height: clamp(150px, 44vw, 210px);
-  margin: 0 auto 22px;
+  margin: 0 auto;
   border: 2px solid rgba(201, 169, 79, .6);
   border-radius: 18px;
   object-fit: cover;
@@ -897,6 +903,30 @@ body {
 
   .section { padding: 84px 0; }
   .hero { padding: 64px 0 56px; }
+
+  /* About: photo left, words right */
+  .about-grid {
+    grid-template-columns: 300px 1fr;
+    gap: 46px;
+    align-items: center;
+  }
+
+  .about-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .about-text-col .h2 {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  .about-text-col p {
+    max-width: none;
+    margin: 0 0 14px;
+    text-align: left;
+  }
 
   .stats { grid-template-columns: repeat(4, 1fr); }
   .cases { grid-template-columns: repeat(3, 1fr); }
