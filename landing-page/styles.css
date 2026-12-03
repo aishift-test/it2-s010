@@ -392,22 +392,39 @@ body {
   object-fit: cover;
 }
 
-/* The About section. On a wide screen the photo sits on the left and the
-   words on the right. On a phone they stack, photo first. */
+/* The About section: the photo sits on the left and the words on the right,
+   side by side, on every screen size. The photo column just gets wider on a
+   big screen. */
 .about-grid {
   display: grid;
-  gap: 26px;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  align-items: center;
 }
 
 /* The real photo. object-fit: cover keeps it square without squashing it. */
 .about-photo {
   display: block;
-  width: clamp(150px, 44vw, 210px);
-  height: clamp(150px, 44vw, 210px);
-  margin: 0 auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin: 0;
   border: 2px solid rgba(201, 169, 79, .6);
   border-radius: 18px;
   object-fit: cover;
+}
+
+.about-text-col .h2 {
+  margin-bottom: 12px;
+  font-size: clamp(19px, 5vw, 36px);
+  text-align: left;
+}
+
+.about-text-col p {
+  max-width: none;
+  margin: 0 0 12px;
+  text-align: left;
+  font-size: 15px;
 }
 
 .stats {
@@ -896,29 +913,14 @@ body {
   .section { padding: 84px 0; }
   .hero { padding: 64px 0 56px; }
 
-  /* About: photo left, words right */
+  /* About: the photo column gets wider on a big screen */
   .about-grid {
     grid-template-columns: 300px 1fr;
     gap: 46px;
-    align-items: center;
   }
 
-  .about-photo {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-
-  .about-text-col .h2 {
-    margin-bottom: 16px;
-    text-align: left;
-  }
-
-  .about-text-col p {
-    max-width: none;
-    margin: 0 0 14px;
-    text-align: left;
-  }
+  .about-text-col .h2 { margin-bottom: 16px; }
+  .about-text-col p { margin-bottom: 14px; font-size: 16px; }
 
   .stats { grid-template-columns: repeat(4, 1fr); }
   .cases { grid-template-columns: repeat(3, 1fr); }
