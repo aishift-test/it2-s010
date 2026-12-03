@@ -379,18 +379,17 @@ body {
 
 .photo-round .icon { width: 42px; height: 42px; }
 
-.photo-round-lg {
-  width: 150px;
-  height: 150px;
+/* The real photo in the About section.
+   object-fit: cover keeps it square without squashing it. */
+.about-photo {
+  display: block;
+  width: clamp(150px, 44vw, 210px);
+  height: clamp(150px, 44vw, 210px);
+  margin: 0 auto 22px;
+  border: 2px solid rgba(201, 169, 79, .6);
   border-radius: 18px;
-  margin-bottom: 22px;
-  background: rgba(255, 255, 255, .06);
-  border-color: rgba(201, 169, 79, .6);
-  color: #5d657d;
-  font-size: 12px;
+  object-fit: cover;
 }
-
-.photo-round-lg .icon { width: 58px; height: 58px; }
 
 .stats {
   display: grid;
