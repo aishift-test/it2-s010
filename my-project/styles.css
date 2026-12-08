@@ -247,7 +247,7 @@ body {
 
 .hero-title {
   margin: 0 0 16px;
-  font-size: clamp(30px, 8.6vw, 64px);
+  font-size: clamp(26px, 7.2vw, 56px);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -.02em;
@@ -255,6 +255,12 @@ body {
   color: #fff;
   text-shadow: 0 4px 30px rgba(0, 0, 0, .7);
 }
+
+/* each line sits under the one above it */
+.hero-line { display: block; }
+
+/* "Dream Ride" is the big line */
+.hero-big { font-size: 1.28em; }
 
 .hero-sub {
   max-width: 520px;
