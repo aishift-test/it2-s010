@@ -84,6 +84,7 @@ function buildFooter() {
       '<nav class="footer-links">' +
         PAGES.map(function (p) { return '<a href="' + p.href + '">' + p.label + '</a>'; }).join('') +
         '<a href="credits.html">Photo Credits</a>' +
+        '<a href="#" id="getAppLink">Get the app</a>' +
       '</nav>' +
       '<p class="footer-small">Demo site for a college project. The bikes are examples, not real bikes for sale.</p>' +
       '<p class="footer-small">Bike photos from Wikimedia Commons, free to reuse. See <a href="credits.html">Photo Credits</a>.</p>' +
