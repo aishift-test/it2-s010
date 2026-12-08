@@ -260,7 +260,7 @@ body {
 .hero-line { display: block; }
 
 /* "Dream Ride" is the big line */
-.hero-big { font-size: 1.28em; }
+.hero-big { font-size: 1.5em; }
 
 .hero-sub {
   max-width: 520px;
