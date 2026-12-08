@@ -130,10 +130,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 66px;
+  min-height: 72px;
 }
 
-/* The company mark, top left of every page. */
+/* The company logo, top left of every page. */
 .brand {
   display: flex;
   align-items: center;
@@ -141,29 +141,13 @@ body {
   text-decoration: none;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--gold);
-  color: var(--gold-dark);
-  box-shadow: 0 6px 18px rgba(231, 176, 8, .28);
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 46px;          /* the picture keeps its own shape */
 }
 
-.brand-mark .icon { width: 23px; height: 23px; stroke-width: 2.2; }
-
-.brand-text {
-  color: #fff;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .05em;
-  line-height: 1.1;
-  text-transform: uppercase;
-}
-
-.brand-text em { color: var(--gold); font-style: normal; }
+.footer-logo { height: 72px; }
 
 .menu-btn {
   width: 42px;
@@ -1262,6 +1246,9 @@ body {
 
 @media (min-width: 900px) {
   .menu-btn { display: none; }
+
+  .brand-logo { height: 48px; }
+  .footer-logo { height: 82px; }
 
   .site-nav {
     position: static;
