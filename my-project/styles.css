@@ -144,10 +144,10 @@ body {
 .brand-logo {
   display: block;
   width: auto;
-  height: 46px;          /* the picture keeps its own shape */
+  height: 38px;          /* the picture keeps its own shape */
 }
 
-.footer-logo { height: 72px; }
+.footer-logo { height: 60px; }
 
 .menu-btn {
   width: 42px;
@@ -1247,8 +1247,8 @@ body {
 @media (min-width: 900px) {
   .menu-btn { display: none; }
 
-  .brand-logo { height: 48px; }
-  .footer-logo { height: 82px; }
+  .brand-logo { height: 42px; }
+  .footer-logo { height: 70px; }
 
   .site-nav {
     position: static;
