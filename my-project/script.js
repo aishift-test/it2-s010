@@ -42,15 +42,25 @@ function specCell(key, value) {
          '</div>';
 }
 
+/* ---------- The photos of one bike ----------
+   Every bike has a list of photos. The first one is the card photo.
+   If a bike is written the old way, with one photo, we still work. */
+
+function photosOf(bike) {
+  if (bike.images && bike.images.length) return bike.images;
+  return bike.image ? [bike.image] : [];
+}
+
 /* ---------- One bike card (used on the home page and the Bikes page) ---------- */
 
 function cardHTML(bike) {
   var isDealer = bike.seller === 'dealer';
+  var photos = photosOf(bike);
 
   return '' +
     '<article class="bike">' +
       '<a class="bike-photo" href="bike.html?id=' + bike.id + '">' +
-        '<img src="' + bike.image + '" alt="' + bike.brand + ' ' + bike.model + '" loading="lazy">' +
+        '<img src="' + photos[0] + '" alt="' + bike.brand + ' ' + bike.model + '" loading="lazy">' +
         '<span class="bike-tag' + (isDealer ? '' : ' private') + '">' +
           icon(isDealer ? 'i-shield' : 'i-user') + sellerText(bike) +
         '</span>' +
@@ -286,6 +296,8 @@ if (detailBox) {
   } else {
     document.title = bike.brand + ' ' + bike.model + ' — The Superbike Standard';
 
+    var photos = photosOf(bike);
+
     var similar = BIKES.filter(function (b) {
       return b.id !== bike.id && (b.brand === bike.brand || b.category === bike.category);
     }).slice(0, 4);
@@ -301,8 +313,18 @@ if (detailBox) {
       '<div class="detail-grid">' +
         '<div>' +
           '<div class="detail-photo">' +
-            '<img src="' + bike.image + '" alt="' + bike.brand + ' ' + bike.model + '">' +
+            '<img id="galleryMain" src="' + photos[0] + '" alt="' + bike.brand + ' ' + bike.model + '">' +
           '</div>' +
+          (photos.length > 1 ? '' +
+            '<div class="thumbs" id="galleryThumbs">' +
+              photos.map(function (src, i) {
+                return '<button class="thumb' + (i === 0 ? ' on' : '') + '" type="button" data-src="' + src + '"' +
+                         ' aria-label="Show photo ' + (i + 1) + '">' +
+                         '<img src="' + src + '" alt="" loading="lazy">' +
+                       '</button>';
+              }).join('') +
+            '</div>'
+          : '') +
           '<p class="detail-note" style="margin-top:22px">' + bike.note + '</p>' +
         '</div>' +
 
@@ -349,7 +371,25 @@ if (detailBox) {
           '<div class="grid">' + similar.map(cardHTML).join('') + '</div>' +
         '</div>'
       : '');
+
+    wireGallery();
   }
+}
+
+/* Tap a small photo and it becomes the big one. */
+function wireGallery() {
+  var main = document.getElementById('galleryMain');
+  var thumbs = document.getElementById('galleryThumbs');
+  if (!main || !thumbs) return;
+
+  thumbs.addEventListener('click', function (event) {
+    var btn = event.target.closest('.thumb');
+    if (!btn) return;
+    main.src = btn.getAttribute('data-src');
+    Array.prototype.forEach.call(thumbs.children, function (b) {
+      b.classList.toggle('on', b === btn);
+    });
+  });
 }
 
 /* ============================================================

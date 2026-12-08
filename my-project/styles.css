@@ -975,6 +975,32 @@ body {
 
 .detail-photo img { width: 100%; display: block; }
 
+/* ---------- The small photos under the big one ---------- */
+
+.thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.thumb {
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0a0a0a;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: .55;
+  transition: opacity .2s, border-color .2s;
+}
+
+.thumb img { width: 100%; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+
+.thumb:hover { opacity: 1; }
+
+.thumb.on { opacity: 1; border-color: var(--gold); }
+
 .detail-brand {
   margin: 0;
   color: var(--gold);
@@ -1190,6 +1216,49 @@ body {
 }
 
 .contact-card p { margin: 0; color: var(--muted-fg); font-size: 13px; }
+
+/* ---------- The photo credits table ---------- */
+
+.credit-wrap {
+  margin-top: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow-x: auto;
+}
+
+.credit-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.credit-table th {
+  padding: 13px 16px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+
+.credit-table td {
+  padding: 11px 16px;
+  color: #c2c2c2;
+  vertical-align: top;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.credit-table tr:last-child td { border-bottom: 0; }
+
+.credit-table tbody tr:hover td { background: #171717; }
+
+.credit-table a { color: #e6e6e6; text-decoration: none; }
+.credit-table a:hover { color: var(--gold); text-decoration: underline; }
 
 /* ---------- Footer ---------- */
 

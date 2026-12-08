@@ -83,8 +83,10 @@ function buildFooter() {
       '<p class="footer-line">Buy and sell pre-owned superbikes.</p>' +
       '<nav class="footer-links">' +
         PAGES.map(function (p) { return '<a href="' + p.href + '">' + p.label + '</a>'; }).join('') +
+        '<a href="credits.html">Photo Credits</a>' +
       '</nav>' +
-      '<p class="footer-small">Demo site for a college project. The bikes and the photos are placeholders.</p>' +
+      '<p class="footer-small">Demo site for a college project. The bikes are examples, not real bikes for sale.</p>' +
+      '<p class="footer-small">Bike photos from Wikimedia Commons, free to reuse. See <a href="credits.html">Photo Credits</a>.</p>' +
       '<p class="footer-small">© 2026 The Superbike Standard</p>' +
     '</div>' +
   '</footer>';

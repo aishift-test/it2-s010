@@ -4,9 +4,15 @@
    This is the only file you edit to add a bike.
    Copy one block, change the words and the numbers.
    Keep the comma at the end of each block.
+
+   Every bike has an "images" list with 3 photo names.
+   The first photo is the one shown on the card.
+   All the photos sit in the folder  img/bikes/ .
    ============================================================ */
 
 var BIKES = [
+
+  /* ---------------- Ducati ---------------- */
 
   {
     id: 'ducati-panigale-v4-s-2024',
@@ -23,7 +29,7 @@ var BIKES = [
     reg: 'MH-02',
     location: 'Mumbai, MH',
     seller: 'dealer',
-    image: 'img/ducati-panigale-v4.png',
+    images: ['img/bikes/ducati-panigale-v4-1.webp', 'img/bikes/ducati-panigale-v4-2.webp', 'img/bikes/ducati-panigale-v4-3.webp'],
     featured: true,
     note: 'Top of the range V4 S. Ohlins suspension, full service history, both keys.'
   },
@@ -43,10 +49,132 @@ var BIKES = [
     reg: 'MH-12',
     location: 'Pune, MH',
     seller: 'private',
-    image: 'img/ducati-panigale-v4.png',
+    images: ['img/bikes/ducati-panigale-v4-2.webp', 'img/bikes/ducati-panigale-v4-3.webp', 'img/bikes/ducati-panigale-v4-1.webp'],
     featured: false,
     note: 'Garage kept, never tracked. New tyres fitted this year.'
   },
+
+  {
+    id: 'ducati-panigale-v4-2023',
+    brand: 'Ducati',
+    model: 'Panigale V4',
+    year: 2023,
+    category: 'Sports',
+    price: 2550000,
+    km: 4700,
+    engine: '1103 cc',
+    power: '210 bhp',
+    owners: '1st owner',
+    colour: 'Ducati Red',
+    reg: 'KA-04',
+    location: 'Bangalore, KA',
+    seller: 'dealer',
+    images: ['img/bikes/ducati-panigale-v4-3.webp', 'img/bikes/ducati-panigale-v4-1.webp', 'img/bikes/ducati-panigale-v4-2.webp'],
+    featured: true,
+    note: 'The standard V4, which is already a lot of bike. All books and both keys.'
+  },
+
+  {
+    id: 'ducati-panigale-v2-2023',
+    brand: 'Ducati',
+    model: 'Panigale V2',
+    year: 2023,
+    category: 'Sports',
+    price: 1680000,
+    km: 6100,
+    engine: '955 cc',
+    power: '155 bhp',
+    owners: '1st owner',
+    colour: 'Ducati Red',
+    reg: 'DL-01',
+    location: 'New Delhi, DL',
+    seller: 'dealer',
+    images: ['img/bikes/ducati-panigale-v2-1.webp', 'img/bikes/ducati-panigale-v2-2.webp', 'img/bikes/ducati-panigale-v2-3.webp'],
+    featured: false,
+    note: 'The twin cylinder Panigale. Easier to live with than the V4, still very fast.'
+  },
+
+  {
+    id: 'ducati-monster-2023',
+    brand: 'Ducati',
+    model: 'Monster',
+    year: 2023,
+    category: 'Street/Naked',
+    price: 1050000,
+    km: 5400,
+    engine: '937 cc',
+    power: '111 bhp',
+    owners: '1st owner',
+    colour: 'Ducati Red',
+    reg: 'MH-02',
+    location: 'Mumbai, MH',
+    seller: 'dealer',
+    images: ['img/bikes/ducati-monster-1.webp', 'img/bikes/ducati-monster-2.webp', 'img/bikes/ducati-monster-3.webp'],
+    featured: false,
+    note: 'Light, narrow and quick. A good first big bike for the city.'
+  },
+
+  {
+    id: 'ducati-scrambler-icon-2022',
+    brand: 'Ducati',
+    model: 'Scrambler Icon',
+    year: 2022,
+    category: 'Retro',
+    price: 760000,
+    km: 8900,
+    engine: '803 cc',
+    power: '73 bhp',
+    owners: '2nd owner',
+    colour: 'Yellow',
+    reg: 'KA-05',
+    location: 'Bangalore, KA',
+    seller: 'private',
+    images: ['img/bikes/ducati-scrambler-1.webp', 'img/bikes/ducati-scrambler-2.webp', 'img/bikes/ducati-scrambler-3.webp'],
+    featured: false,
+    note: 'Easy going retro bike. New battery, tyres still have plenty of life.'
+  },
+
+  {
+    id: 'ducati-multistrada-v4-2022',
+    brand: 'Ducati',
+    model: 'Multistrada V4',
+    year: 2022,
+    category: 'Adventure',
+    price: 1950000,
+    km: 16400,
+    engine: '1158 cc',
+    power: '170 bhp',
+    owners: '1st owner',
+    colour: 'Ducati Red',
+    reg: 'HR-26',
+    location: 'Gurugram, HR',
+    seller: 'dealer',
+    images: ['img/bikes/ducati-multistrada-1.webp', 'img/bikes/ducati-multistrada-2.webp', 'img/bikes/ducati-multistrada-3.webp'],
+    featured: false,
+    note: 'Has done long trips, which is what it is built for. Panniers included.'
+  },
+
+  {
+    id: 'ducati-diavel-v4-2024',
+    brand: 'Ducati',
+    model: 'Diavel V4',
+    year: 2024,
+    category: 'Cruiser',
+    price: 2300000,
+    km: 2400,
+    engine: '1158 cc',
+    power: '168 bhp',
+    owners: '1st owner',
+    colour: 'Thrilling Black',
+    reg: 'MH-12',
+    location: 'Pune, MH',
+    seller: 'dealer',
+    images: ['img/bikes/ducati-diavel-1.webp', 'img/bikes/ducati-diavel-2.webp', 'img/bikes/ducati-diavel-3.webp'],
+    featured: true,
+    note: 'A cruiser with a superbike engine. Looks like nothing else on the road.'
+  },
+
+  /* ---------------- BMW ---------------- */
 
   {
     id: 'bmw-s1000rr-2024',
@@ -63,7 +191,7 @@ var BIKES = [
     reg: 'KA-01',
     location: 'Bangalore, KA',
     seller: 'dealer',
-    image: 'img/bmw-s1000rr.png',
+    images: ['img/bikes/bmw-s1000rr-1.webp', 'img/bikes/bmw-s1000rr-2.webp', 'img/bikes/bmw-s1000rr-3.webp'],
     featured: true,
     note: 'M Sport colours with the M package. Still under factory warranty.'
   },
@@ -83,10 +211,132 @@ var BIKES = [
     reg: 'MH-01',
     location: 'Mumbai, MH',
     seller: 'private',
-    image: 'img/bmw-s1000rr.png',
+    images: ['img/bikes/bmw-s1000rr-2.webp', 'img/bikes/bmw-s1000rr-3.webp', 'img/bikes/bmw-s1000rr-1.webp'],
     featured: false,
     note: 'Well used and well looked after. All services done at the BMW dealer.'
   },
+
+  {
+    id: 'bmw-s1000rr-2022',
+    brand: 'BMW',
+    model: 'S 1000 RR',
+    year: 2022,
+    category: 'Sports',
+    price: 1750000,
+    km: 11200,
+    engine: '999 cc',
+    power: '210 bhp',
+    owners: '1st owner',
+    colour: 'Black Storm',
+    reg: 'DL-03',
+    location: 'New Delhi, DL',
+    seller: 'dealer',
+    images: ['img/bikes/bmw-s1000rr-3.webp', 'img/bikes/bmw-s1000rr-1.webp', 'img/bikes/bmw-s1000rr-2.webp'],
+    featured: false,
+    note: 'One owner from new. Standard exhaust kept, so it is quiet enough for the city.'
+  },
+
+  {
+    id: 'bmw-m1000rr-2023',
+    brand: 'BMW',
+    model: 'M 1000 RR',
+    year: 2023,
+    category: 'Sports',
+    price: 3500000,
+    km: 3300,
+    engine: '999 cc',
+    power: '212 bhp',
+    owners: '1st owner',
+    colour: 'M Motorsport',
+    reg: 'MH-02',
+    location: 'Mumbai, MH',
+    seller: 'dealer',
+    images: ['img/bikes/bmw-m1000rr-1.webp', 'img/bikes/bmw-m1000rr-2.webp', 'img/bikes/bmw-m1000rr-3.webp'],
+    featured: true,
+    note: 'The M bike: carbon wheels, winglets and a very long list of race parts.'
+  },
+
+  {
+    id: 'bmw-s1000r-2022',
+    brand: 'BMW',
+    model: 'S 1000 R',
+    year: 2022,
+    category: 'Street/Naked',
+    price: 1320000,
+    km: 9700,
+    engine: '999 cc',
+    power: '165 bhp',
+    owners: '2nd owner',
+    colour: 'Racing Red',
+    reg: 'KA-03',
+    location: 'Bangalore, KA',
+    seller: 'private',
+    images: ['img/bikes/bmw-s1000r-1.webp', 'img/bikes/bmw-s1000r-2.webp', 'img/bikes/bmw-s1000r-3.webp'],
+    featured: false,
+    note: 'The naked version of the RR. Comfortable seat, upright bars, same engine family.'
+  },
+
+  {
+    id: 'bmw-f850gs-2021',
+    brand: 'BMW',
+    model: 'F 850 GS',
+    year: 2021,
+    category: 'Adventure',
+    price: 1120000,
+    km: 21300,
+    engine: '853 cc',
+    power: '95 bhp',
+    owners: '2nd owner',
+    colour: 'Racing Blue',
+    reg: 'MH-14',
+    location: 'Pune, MH',
+    seller: 'private',
+    images: ['img/bikes/bmw-f850gs-1.webp', 'img/bikes/bmw-f850gs-2.webp', 'img/bikes/bmw-f850gs-3.webp'],
+    featured: false,
+    note: 'Middle weight adventure bike. Crash bars, top box and heated grips fitted.'
+  },
+
+  {
+    id: 'bmw-r1300gs-adventure-2024',
+    brand: 'BMW',
+    model: 'R 1300 GS Adventure',
+    year: 2024,
+    category: 'Adventure',
+    price: 2150000,
+    km: 5900,
+    engine: '1300 cc',
+    power: '145 bhp',
+    owners: '1st owner',
+    colour: 'Racing Green',
+    reg: 'DL-01',
+    location: 'New Delhi, DL',
+    seller: 'dealer',
+    images: ['img/bikes/bmw-r1300gs-1.webp', 'img/bikes/bmw-r1300gs-2.webp', 'img/bikes/bmw-r1300gs-3.webp'],
+    featured: true,
+    note: 'The big boxer with the large tank. Built to cross countries, not just cities.'
+  },
+
+  {
+    id: 'bmw-r18-transcontinental-2022',
+    brand: 'BMW',
+    model: 'R 18 Transcontinental',
+    year: 2022,
+    category: 'Cruiser',
+    price: 1890000,
+    km: 7800,
+    engine: '1802 cc',
+    power: '91 bhp',
+    owners: '1st owner',
+    colour: 'Black Storm',
+    reg: 'MH-01',
+    location: 'Mumbai, MH',
+    seller: 'dealer',
+    images: ['img/bikes/bmw-r18-1.webp', 'img/bikes/bmw-r18-2.webp', 'img/bikes/bmw-r18-3.webp'],
+    featured: false,
+    note: 'A big touring cruiser with the huge 1802 cc boxer engine. Screen and panniers.'
+  },
+
+  /* ---------------- Kawasaki ---------------- */
 
   {
     id: 'kawasaki-ninja-zx10rr-2023',
@@ -103,7 +353,7 @@ var BIKES = [
     reg: 'UP-16',
     location: 'Greater Noida, UP',
     seller: 'dealer',
-    image: 'img/kawasaki-zx10rr.png',
+    images: ['img/bikes/kawasaki-ninja-zx10r-1.webp', 'img/bikes/kawasaki-ninja-zx10r-2.webp', 'img/bikes/kawasaki-ninja-zx10r-3.webp'],
     featured: true,
     note: 'The limited RR with forged wheels and race kit. Only a few in the country.'
   },
@@ -123,10 +373,152 @@ var BIKES = [
     reg: 'MH-14',
     location: 'Pune, MH',
     seller: 'private',
-    image: 'img/kawasaki-zx10rr.png',
+    images: ['img/bikes/kawasaki-ninja-zx10r-2.webp', 'img/bikes/kawasaki-ninja-zx10r-3.webp', 'img/bikes/kawasaki-ninja-zx10r-1.webp'],
     featured: false,
     note: 'Honest bike at an honest price. A few small marks on the right fairing.'
   },
+
+  {
+    id: 'kawasaki-ninja-zx10r-2023',
+    brand: 'Kawasaki',
+    model: 'Ninja ZX-10R',
+    year: 2023,
+    category: 'Sports',
+    price: 1650000,
+    km: 7200,
+    engine: '998 cc',
+    power: '203 bhp',
+    owners: '1st owner',
+    colour: 'Lime Green',
+    reg: 'KA-01',
+    location: 'Bangalore, KA',
+    seller: 'dealer',
+    images: ['img/bikes/kawasaki-ninja-zx10r-3.webp', 'img/bikes/kawasaki-ninja-zx10r-1.webp', 'img/bikes/kawasaki-ninja-zx10r-2.webp'],
+    featured: false,
+    note: 'Track ready sports bike with a strong mid range. All services on time.'
+  },
+
+  {
+    id: 'kawasaki-ninja-zx6r-2023',
+    brand: 'Kawasaki',
+    model: 'Ninja ZX-6R',
+    year: 2023,
+    category: 'Sports',
+    price: 1350000,
+    km: 8400,
+    engine: '636 cc',
+    power: '128 bhp',
+    owners: '1st owner',
+    colour: 'Lime Green',
+    reg: 'MH-02',
+    location: 'Mumbai, MH',
+    seller: 'dealer',
+    images: ['img/bikes/kawasaki-ninja-zx6r-1.webp', 'img/bikes/kawasaki-ninja-zx6r-2.webp', 'img/bikes/kawasaki-ninja-zx6r-3.webp'],
+    featured: false,
+    note: 'The middle weight Ninja. Sharp handling and much easier to insure than a 1000.'
+  },
+
+  {
+    id: 'kawasaki-ninja-h2-2022',
+    brand: 'Kawasaki',
+    model: 'Ninja H2',
+    year: 2022,
+    category: 'Sports',
+    price: 3200000,
+    km: 3900,
+    engine: '998 cc supercharged',
+    power: '228 bhp',
+    owners: '1st owner',
+    colour: 'Mirror Coated Black',
+    reg: 'DL-02',
+    location: 'New Delhi, DL',
+    seller: 'dealer',
+    images: ['img/bikes/kawasaki-ninja-h2-1.webp', 'img/bikes/kawasaki-ninja-h2-2.webp', 'img/bikes/kawasaki-ninja-h2-3.webp'],
+    featured: true,
+    note: 'The supercharged one. Nothing else sounds or pulls like it.'
+  },
+
+  {
+    id: 'kawasaki-z900-2023',
+    brand: 'Kawasaki',
+    model: 'Z900',
+    year: 2023,
+    category: 'Street/Naked',
+    price: 780000,
+    km: 9100,
+    engine: '948 cc',
+    power: '125 bhp',
+    owners: '1st owner',
+    colour: 'Metallic Spark Black',
+    reg: 'KA-05',
+    location: 'Bangalore, KA',
+    seller: 'dealer',
+    images: ['img/bikes/kawasaki-z900-1.webp', 'img/bikes/kawasaki-z900-2.webp', 'img/bikes/kawasaki-z900-3.webp'],
+    featured: true,
+    note: 'Four cylinders, no fairing, lots of power for the money. A very popular bike.'
+  },
+
+  {
+    id: 'kawasaki-z650-2022',
+    brand: 'Kawasaki',
+    model: 'Z650',
+    year: 2022,
+    category: 'Street/Naked',
+    price: 520000,
+    km: 12600,
+    engine: '649 cc',
+    power: '68 bhp',
+    owners: '2nd owner',
+    colour: 'Metallic Black',
+    reg: 'MH-12',
+    location: 'Pune, MH',
+    seller: 'private',
+    images: ['img/bikes/kawasaki-z650-1.webp', 'img/bikes/kawasaki-z650-2.webp', 'img/bikes/kawasaki-z650-3.webp'],
+    featured: false,
+    note: 'A friendly twin cylinder naked bike. Good for a new rider moving up.'
+  },
+
+  {
+    id: 'kawasaki-versys-650-2022',
+    brand: 'Kawasaki',
+    model: 'Versys 650',
+    year: 2022,
+    category: 'Adventure',
+    price: 640000,
+    km: 15800,
+    engine: '649 cc',
+    power: '66 bhp',
+    owners: '2nd owner',
+    colour: 'Pearl Robotic White',
+    reg: 'HR-26',
+    location: 'Gurugram, HR',
+    seller: 'private',
+    images: ['img/bikes/kawasaki-versys-650-1.webp', 'img/bikes/kawasaki-versys-650-2.webp', 'img/bikes/kawasaki-versys-650-3.webp'],
+    featured: false,
+    note: 'Tall and comfortable. Set up for long rides, with a top box and a tall screen.'
+  },
+
+  {
+    id: 'kawasaki-vulcan-s-2021',
+    brand: 'Kawasaki',
+    model: 'Vulcan S',
+    year: 2021,
+    category: 'Cruiser',
+    price: 510000,
+    km: 11400,
+    engine: '649 cc',
+    power: '61 bhp',
+    owners: '2nd owner',
+    colour: 'Metallic Matte Black',
+    reg: 'MH-04',
+    location: 'Mumbai, MH',
+    seller: 'private',
+    images: ['img/bikes/kawasaki-vulcan-s-1.webp', 'img/bikes/kawasaki-vulcan-s-2.webp', 'img/bikes/kawasaki-vulcan-s-3.webp'],
+    featured: false,
+    note: 'A cruiser that is happy in traffic. Adjustable seat and handlebar from the factory.'
+  },
+
+  /* ---------------- Yamaha ---------------- */
 
   {
     id: 'yamaha-mt10-sp-2023',
@@ -143,7 +535,7 @@ var BIKES = [
     reg: 'KA-05',
     location: 'Bangalore, KA',
     seller: 'dealer',
-    image: 'img/yamaha-mt10-sp.png',
+    images: ['img/bikes/yamaha-mt10-1.webp', 'img/bikes/yamaha-mt10-2.webp', 'img/bikes/yamaha-mt10-3.webp'],
     featured: true,
     note: 'The SP with electronic Ohlins suspension. Great for the city and the hills.'
   },
@@ -163,10 +555,216 @@ var BIKES = [
     reg: 'MH-04',
     location: 'Mumbai, MH',
     seller: 'private',
-    image: 'img/yamaha-mt10-sp.png',
+    images: ['img/bikes/yamaha-mt10-2.webp', 'img/bikes/yamaha-mt10-3.webp', 'img/bikes/yamaha-mt10-1.webp'],
     featured: false,
     note: 'Crossplane engine, loud in the best way. Akrapovic slip-on included.'
   },
+
+  {
+    id: 'yamaha-mt09-2022',
+    brand: 'Yamaha',
+    model: 'MT-09',
+    year: 2022,
+    category: 'Street/Naked',
+    price: 920000,
+    km: 10900,
+    engine: '890 cc',
+    power: '119 bhp',
+    owners: '1st owner',
+    colour: 'Cyan Storm',
+    reg: 'DL-03',
+    location: 'New Delhi, DL',
+    seller: 'dealer',
+    images: ['img/bikes/yamaha-mt09-1.webp', 'img/bikes/yamaha-mt09-2.webp', 'img/bikes/yamaha-mt09-3.webp'],
+    featured: false,
+    note: 'Light, torquey triple. One of the most fun bikes you can buy for the money.'
+  },
+
+  {
+    id: 'yamaha-yzf-r1-2021',
+    brand: 'Yamaha',
+    model: 'YZF-R1',
+    year: 2021,
+    category: 'Sports',
+    price: 1580000,
+    km: 12300,
+    engine: '998 cc',
+    power: '200 bhp',
+    owners: '2nd owner',
+    colour: 'Team Yamaha Blue',
+    reg: 'KA-03',
+    location: 'Bangalore, KA',
+    seller: 'private',
+    images: ['img/bikes/yamaha-yzf-r1-1.webp', 'img/bikes/yamaha-yzf-r1-2.webp', 'img/bikes/yamaha-yzf-r1-3.webp'],
+    featured: false,
+    note: 'Crossplane four with a sound of its own. Ridden on weekends only.'
+  },
+
+  /* ---------------- Suzuki ---------------- */
+
+  {
+    id: 'suzuki-hayabusa-2022',
+    brand: 'Suzuki',
+    model: 'Hayabusa',
+    year: 2022,
+    category: 'Sports',
+    price: 1620000,
+    km: 8800,
+    engine: '1340 cc',
+    power: '190 bhp',
+    owners: '1st owner',
+    colour: 'Metallic Matte Black',
+    reg: 'MH-01',
+    location: 'Mumbai, MH',
+    seller: 'dealer',
+    images: ['img/bikes/suzuki-hayabusa-1.webp', 'img/bikes/suzuki-hayabusa-2.webp', 'img/bikes/suzuki-hayabusa-3.webp'],
+    featured: true,
+    note: 'The famous one. Huge torque, very stable, and surprisingly easy to ride far.'
+  },
+
+  {
+    id: 'suzuki-gsx-r1000r-2022',
+    brand: 'Suzuki',
+    model: 'GSX-R1000R',
+    year: 2022,
+    category: 'Sports',
+    price: 1540000,
+    km: 9600,
+    engine: '999 cc',
+    power: '199 bhp',
+    owners: '1st owner',
+    colour: 'Metallic Triton Blue',
+    reg: 'DL-02',
+    location: 'New Delhi, DL',
+    seller: 'dealer',
+    images: ['img/bikes/suzuki-gsx-r1000-1.webp', 'img/bikes/suzuki-gsx-r1000-2.webp', 'img/bikes/suzuki-gsx-r1000-3.webp'],
+    featured: false,
+    note: 'The R version with Showa suspension and a quickshifter. A proper Gixxer.'
+  },
+
+  {
+    id: 'suzuki-gsx-8r-2024',
+    brand: 'Suzuki',
+    model: 'GSX-8R',
+    year: 2024,
+    category: 'Sports',
+    price: 790000,
+    km: 3100,
+    engine: '776 cc',
+    power: '82 bhp',
+    owners: '1st owner',
+    colour: 'Metallic Triton Blue',
+    reg: 'KA-01',
+    location: 'Bangalore, KA',
+    seller: 'dealer',
+    images: ['img/bikes/suzuki-gsx-8r-1.webp', 'img/bikes/suzuki-gsx-8r-2.webp', 'img/bikes/suzuki-gsx-8r-3.webp'],
+    featured: true,
+    note: 'Nearly new twin cylinder sports bike. A good step up without going to a 1000.'
+  },
+
+  {
+    id: 'suzuki-gsx-s750-2020',
+    brand: 'Suzuki',
+    model: 'GSX-S750',
+    year: 2020,
+    category: 'Street/Naked',
+    price: 620000,
+    km: 19400,
+    engine: '749 cc',
+    power: '114 bhp',
+    owners: '2nd owner',
+    colour: 'Metallic Triton Blue',
+    reg: 'MH-12',
+    location: 'Pune, MH',
+    seller: 'private',
+    images: ['img/bikes/suzuki-gsx-s750-1.webp', 'img/bikes/suzuki-gsx-s750-2.webp', 'img/bikes/suzuki-gsx-s750-3.webp'],
+    featured: false,
+    note: 'Four cylinder naked bike at a fair price. New chain and sprockets this year.'
+  },
+
+  {
+    id: 'suzuki-vstrom-650-2021',
+    brand: 'Suzuki',
+    model: 'V-Strom 650 XT',
+    year: 2021,
+    category: 'Adventure',
+    price: 690000,
+    km: 17600,
+    engine: '645 cc',
+    power: '70 bhp',
+    owners: '2nd owner',
+    colour: 'Champion Yellow',
+    reg: 'HR-26',
+    location: 'Gurugram, HR',
+    seller: 'private',
+    images: ['img/bikes/suzuki-vstrom-650-1.webp', 'img/bikes/suzuki-vstrom-650-2.webp', 'img/bikes/suzuki-vstrom-650-3.webp'],
+    featured: false,
+    note: 'A reliable all rounder. Spoke wheels, engine guards and a centre stand.'
+  },
+
+  /* ---------------- KTM ---------------- */
+
+  {
+    id: 'ktm-1390-super-duke-r-2024',
+    brand: 'KTM',
+    model: '1390 Super Duke R',
+    year: 2024,
+    category: 'Street/Naked',
+    price: 1920000,
+    km: 2600,
+    engine: '1350 cc',
+    power: '190 bhp',
+    owners: '1st owner',
+    colour: 'Orange',
+    reg: 'KA-04',
+    location: 'Bangalore, KA',
+    seller: 'dealer',
+    images: ['img/bikes/ktm-1390-super-duke-r-1.webp', 'img/bikes/ktm-1390-super-duke-r-2.webp', 'img/bikes/ktm-1390-super-duke-r-3.webp'],
+    featured: true,
+    note: 'The newest Super Duke. Enormous torque and a lot of electronics to tame it.'
+  },
+
+  {
+    id: 'ktm-1290-super-duke-r-2022',
+    brand: 'KTM',
+    model: '1290 Super Duke R',
+    year: 2022,
+    category: 'Street/Naked',
+    price: 1390000,
+    km: 8100,
+    engine: '1301 cc',
+    power: '180 bhp',
+    owners: '1st owner',
+    colour: 'Orange',
+    reg: 'MH-02',
+    location: 'Mumbai, MH',
+    seller: 'dealer',
+    images: ['img/bikes/ktm-1290-super-duke-r-1.webp', 'img/bikes/ktm-1290-super-duke-r-2.webp', 'img/bikes/ktm-1290-super-duke-r-3.webp'],
+    featured: false,
+    note: 'The Bike. Big V-twin punch and a very sharp chassis. Full service history.'
+  },
+
+  {
+    id: 'ktm-690-duke-2019',
+    brand: 'KTM',
+    model: '690 Duke',
+    year: 2019,
+    category: 'Street/Naked',
+    price: 440000,
+    km: 24800,
+    engine: '693 cc',
+    power: '73 bhp',
+    owners: '3rd owner',
+    colour: 'White',
+    reg: 'MH-14',
+    location: 'Pune, MH',
+    seller: 'private',
+    images: ['img/bikes/ktm-690-duke-1.webp', 'img/bikes/ktm-690-duke-2.webp', 'img/bikes/ktm-690-duke-3.webp'],
+    featured: false,
+    note: 'Single cylinder, very light, great in the city. Priced to sell quickly.'
+  },
+
+  /* ---------------- Aprilia ---------------- */
 
   {
     id: 'aprilia-tuono-v4-factory-2024',
@@ -183,7 +781,7 @@ var BIKES = [
     reg: 'MH-12',
     location: 'Pune, MH',
     seller: 'dealer',
-    image: 'img/aprilia-tuono-v4.png',
+    images: ['img/bikes/aprilia-tuono-v4-1.webp', 'img/bikes/aprilia-tuono-v4-2.webp', 'img/bikes/aprilia-tuono-v4-3.webp'],
     featured: true,
     note: 'Nearly new Factory with the full electronics pack. First service done.'
   },
@@ -203,10 +801,12 @@ var BIKES = [
     reg: 'UP-16',
     location: 'Greater Noida, UP',
     seller: 'private',
-    image: 'img/aprilia-tuono-v4.png',
+    images: ['img/bikes/aprilia-tuono-v4-2.webp', 'img/bikes/aprilia-tuono-v4-3.webp', 'img/bikes/aprilia-tuono-v4-1.webp'],
     featured: false,
     note: 'The V4 sound is the reason to buy this bike. Crash bungs fitted from day one.'
   },
+
+  /* ---------------- Triumph ---------------- */
 
   {
     id: 'triumph-daytona-moto2-765-2023',
@@ -223,7 +823,7 @@ var BIKES = [
     reg: 'KA-03',
     location: 'Bangalore, KA',
     seller: 'dealer',
-    image: 'img/triumph-daytona.png',
+    images: ['img/bikes/triumph-daytona-765-1.webp', 'img/bikes/triumph-daytona-765-2.webp', 'img/bikes/triumph-daytona-765-3.webp'],
     featured: false,
     note: 'A rare track focused triple. Numbered limited edition, with the certificate.'
   },
@@ -243,7 +843,7 @@ var BIKES = [
     reg: 'MH-02',
     location: 'Mumbai, MH',
     seller: 'private',
-    image: 'img/triumph-daytona.png',
+    images: ['img/bikes/triumph-daytona-765-2.webp', 'img/bikes/triumph-daytona-765-3.webp', 'img/bikes/triumph-daytona-765-1.webp'],
     featured: false,
     note: 'Light, sharp and easy to live with. New battery and chain this year.'
   }
@@ -263,10 +863,11 @@ BIKES.forEach(function (bike) {
 BRANDS.sort();
 CATEGORIES.sort();
 
-/* The four budget groups, in rupees. */
+/* The five budget groups, in rupees. */
 var BUDGETS = [
-  { label: 'Under ₹15 lakh',  max: 1500000 },
-  { label: '₹15 - 20 lakh',   min: 1500000, max: 2000000 },
-  { label: '₹20 - 25 lakh',   min: 2000000, max: 2500000 },
+  { label: 'Under ₹8 lakh',   max: 800000 },
+  { label: '₹8 - 12 lakh',    min: 800000,  max: 1200000 },
+  { label: '₹12 - 18 lakh',   min: 1200000, max: 1800000 },
+  { label: '₹18 - 25 lakh',   min: 1800000, max: 2500000 },
   { label: 'Above ₹25 lakh',  min: 2500000 }
 ];
