@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — The Superbike Standard</title>
+<meta name="description" content="Ask us about a bike, or tell us about one you want to sell.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<div id="siteHeader"></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="shell">
+      <p class="eyebrow"><svg class="icon"><use href="#i-message"/></svg> Contact</p>
+      <h1 class="page-title">Talk to <span class="gold">us</span></h1>
+      <p class="page-sub">Ask about a bike, or tell us about one you want to sell.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:34px">
+    <div class="shell">
+
+      <div class="contact-grid" style="margin-bottom:34px">
+        <div class="contact-card">
+          <span class="feat-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+          <div>
+            <h4>Email</h4>
+            <p>hello@example.com</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="feat-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 00000 00000</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="feat-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+          <div>
+            <h4>Showroom</h4>
+            <p>Example Road, Mumbai, MH</p>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="feat-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <div>
+            <h4>Open</h4>
+            <p>Mon to Sat, 10am to 7pm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shell-narrow" style="margin:0 auto">
+        <p class="form-note">
+          <strong>Demo details:</strong> the email address, the phone number and the address above
+          are examples. This is a college project, so there is no real showroom.
+        </p>
+
+        <div class="form-box">
+          <form id="contactForm" class="form-grid">
+
+            <label class="field span-2">
+              <span class="field-label">Your name</span>
+              <input type="text" id="contactFormName" placeholder="Your name" autocomplete="off">
+            </label>
+
+            <label class="field">
+              <span class="field-label">Email</span>
+              <input type="email" id="contactFormEmail" placeholder="you@example.com" autocomplete="off">
+            </label>
+
+            <label class="field">
+              <span class="field-label">Phone</span>
+              <input type="tel" id="contactFormPhone" placeholder="+91 00000 00000" autocomplete="off">
+            </label>
+
+            <label class="field span-2">
+              <span class="field-label">What is this about?</span>
+              <select id="contactFormAbout">
+                <option value="buying">I want to buy a bike</option>
+                <option value="selling">I want to sell a bike</option>
+                <option value="inspection">I want a bike inspected</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+
+            <label class="field span-2">
+              <span class="field-label">Your message</span>
+              <textarea id="contactBike" placeholder="Which bike are you asking about? What would you like to know?"></textarea>
+            </label>
+
+            <div class="form-actions span-2">
+              <button class="btn btn-wide" type="submit">
+                <svg class="icon"><use href="#i-message"/></svg> Send Message
+              </button>
+            </div>
+
+          </form>
+
+          <div class="sent" id="contactSent" hidden></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="bikes.js?v=2"></script>
+<script src="layout.js?v=2"></script>
+<script src="script.js?v=2"></script>
+</body>
+</html>
