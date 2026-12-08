@@ -967,15 +967,16 @@ body {
 .spec-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1px;
+  gap: 10px;
   margin-bottom: 20px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--border);
-  overflow: hidden;
 }
 
-.spec-cell { padding: 14px; background: var(--card); }
+.spec-cell {
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #0a0a0a;
+}
 
 .spec-key {
   display: block;

@@ -205,6 +205,7 @@ function openBike(id) {
   if (!bike) return;
 
   var seller = bike.seller === 'dealer' ? 'Verified Dealer' : 'Private Seller';
+  var stock = 'SBS-' + String(BIKES.indexOf(bike) + 1).padStart(3, '0');
 
   modalBody.innerHTML = '' +
     '<div class="modal-photo">' +
@@ -228,7 +229,7 @@ function openBike(id) {
         row('Colour', bike.colour) +
         row('Registration', bike.reg) +
         row('Seller', seller) +
-        row('Bike ID', bike.id.slice(-4).toUpperCase()) +
+        row('Stock No.', stock) +
       '</div>' +
 
       '<p class="modal-note">' + bike.note + '</p>' +
