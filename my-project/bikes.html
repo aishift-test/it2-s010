@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Bikes — The Superbike Standard</title>
+<meta name="description" content="Every pre-owned superbike in the garage. Filter by brand, by category and by budget.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<div id="siteHeader"></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="shell">
+      <p class="eyebrow"><svg class="icon"><use href="#i-sliders"/></svg> The Garage</p>
+      <h1 class="page-title" id="bikesTitle">Browse the <span class="gold">listings</span></h1>
+      <p class="page-sub" id="bikesSub">Pick a brand, a category or a budget. The list changes as you choose.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:34px">
+    <div class="shell">
+
+      <div class="filter-box">
+        <div class="filter-row">
+          <span class="filter-label">By Brand</span>
+          <div class="chips" id="brandChips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">By Category</span>
+          <div class="chips" id="categoryChips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">By Budget</span>
+          <div class="chips" id="budgetChips"></div>
+        </div>
+        <button class="clear-btn" id="clearBtn" type="button" hidden>Clear all filters</button>
+      </div>
+
+      <div class="list-bar">
+        <p class="list-count" id="listCount">12 machines</p>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sortBy">
+            <option value="newest">Newest first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid" id="bikeGrid"></div>
+
+      <p class="empty" id="emptyMsg" hidden>
+        <svg class="icon"><use href="#i-search"/></svg>
+        No bikes match. Try another brand or budget.
+      </p>
+
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="shell" style="text-align:center">
+      <p class="eyebrow"><svg class="icon"><use href="#i-tag"/></svg> Selling Instead?</p>
+      <h2 class="section-title">List your own <span class="gold">bike</span></h2>
+      <p class="section-sub" style="margin-bottom:26px">It takes a few minutes and it is free.</p>
+      <a class="btn" href="sell.html"><svg class="icon"><use href="#i-tag"/></svg> Sell Your Bike</a>
+    </div>
+  </section>
+
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="bikes.js?v=2"></script>
+<script src="layout.js?v=2"></script>
+<script src="script.js?v=2"></script>
+</body>
+</html>

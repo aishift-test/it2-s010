@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sell Your Bike — The Superbike Standard</title>
+<meta name="description" content="List your pre-owned superbike for sale. Free, and in a few minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body>
+
+<div id="siteHeader"></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="shell">
+      <p class="eyebrow"><svg class="icon"><use href="#i-tag"/></svg> Sell With Us</p>
+      <h1 class="page-title">Sell your <span class="gold">bike</span></h1>
+      <p class="page-sub">Fill in the form. It takes a few minutes and it is free.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:34px">
+    <div class="shell shell-narrow">
+
+      <p class="form-note">
+        <strong>Demo form:</strong> this website has no server, so nothing is really sent or saved.
+        Please do not type a real phone number or address.
+      </p>
+
+      <div class="form-box">
+        <form id="sellForm" class="form-grid">
+
+          <label class="field span-2">
+            <span class="field-label">Your name</span>
+            <input type="text" id="sellFormName" placeholder="Your name" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input type="email" id="sellFormEmail" placeholder="you@example.com" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Phone</span>
+            <input type="tel" id="sellFormPhone" placeholder="+91 00000 00000" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Bike brand</span>
+            <input type="text" id="sellFormBrand" placeholder="Ducati" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Model</span>
+            <input type="text" id="sellFormModel" placeholder="Panigale V4 S" autocomplete="off">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Year</span>
+            <input type="number" id="sellFormYear" placeholder="2023" min="1950" max="2026" step="1">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Kilometres run</span>
+            <input type="number" id="sellFormKm" placeholder="6000" min="0" step="100">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Asking price (₹)</span>
+            <input type="number" id="sellFormPrice" placeholder="1800000" min="0" step="10000">
+          </label>
+
+          <label class="field">
+            <span class="field-label">Category</span>
+            <select id="sellFormCategory">
+              <option value="Sports">Sports</option>
+              <option value="Street/Naked">Street / Naked</option>
+              <option value="Adventure">Adventure</option>
+              <option value="Cruiser">Cruiser</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">How many owners</span>
+            <select id="sellFormOwners">
+              <option value="1st owner">1st owner</option>
+              <option value="2nd owner">2nd owner</option>
+              <option value="3rd owner">3rd owner</option>
+              <option value="More than 3">More than 3</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span class="field-label">City</span>
+            <input type="text" id="sellFormCity" placeholder="Mumbai, MH" autocomplete="off">
+          </label>
+
+          <label class="field span-2">
+            <span class="field-label">Tell us about the bike</span>
+            <textarea id="sellFormDetails" placeholder="Service history, any marks, extras included, reason for selling..."></textarea>
+          </label>
+
+          <label class="field span-2">
+            <span class="field-label">Photos</span>
+            <input type="file" id="sellFormPhotos" accept="image/*" multiple>
+          </label>
+
+          <div class="form-actions span-2">
+            <button class="btn btn-wide" type="submit">
+              <svg class="icon"><use href="#i-upload"/></svg> Send My Bike
+            </button>
+          </div>
+
+        </form>
+
+        <div class="sent" id="sellSent" hidden></div>
+      </div>
+
+      <p class="form-note" style="margin-top:22px;background:none">
+        <strong>Why list with us?</strong> Verified buyers, a free expert check, and help with the
+        paperwork when the bike sells.
+      </p>
+
+    </div>
+  </section>
+
+</main>
+
+<div id="siteFooter"></div>
+
+<script src="bikes.js?v=2"></script>
+<script src="layout.js?v=2"></script>
+<script src="script.js?v=2"></script>
+</body>
+</html>

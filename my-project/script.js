@@ -1,10 +1,9 @@
 /* ============================================================
-   The Superbike Standard — the page behaviour
-   Four jobs:
-   1. the menu button on a phone
-   2. the brand / category / budget filters
-   3. drawing the bike cards
-   4. the bike details pop-up
+   The Superbike Standard — what the pages do
+   ------------------------------------------------------------
+   One file for every page. Each part starts with a check like
+     if (document.getElementById('...'))
+   so it only runs on the page that has that box.
    ============================================================ */
 
 /* ---------- Small helpers ---------- */
@@ -23,134 +22,43 @@ function icon(name) {
   return '<svg class="icon"><use href="#' + name + '"/></svg>';
 }
 
-/* ---------- What the visitor has chosen ---------- */
-
-var state = {
-  brand: 'all',
-  category: 'all',
-  budget: 'all',   /* 'all', or the number of the budget group */
-  sort: 'newest',
-  min: '',
-  max: ''
-};
-
-/* ---------- 1. The menu button (phones only) ---------- */
-
-var menuBtn = document.getElementById('menuBtn');
-var siteNav = document.getElementById('siteNav');
-
-menuBtn.addEventListener('click', function () {
-  var open = siteNav.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-});
-
-siteNav.addEventListener('click', function (event) {
-  if (event.target.tagName === 'A') {
-    siteNav.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }
-});
-
-/* ---------- 2. Building the filter buttons ---------- */
-
-var brandChips = document.getElementById('brandChips');
-var categoryChips = document.getElementById('categoryChips');
-var budgetChips = document.getElementById('budgetChips');
-var clearBtn = document.getElementById('clearBtn');
-
-function makeChip(label, value, group) {
-  var b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'chip';
-  b.textContent = label;
-  b.dataset.group = group;
-  b.dataset.value = value;
-  b.addEventListener('click', function () {
-    state[group] = value;
-    paintChips();
-    draw();
-  });
-  return b;
+function bikeById(id) {
+  return BIKES.filter(function (bike) { return bike.id === id; })[0];
 }
 
-function buildChips() {
-  brandChips.appendChild(makeChip('All brands', 'all', 'brand'));
-  BRANDS.forEach(function (brand) {
-    brandChips.appendChild(makeChip(brand, brand, 'brand'));
-  });
-
-  categoryChips.appendChild(makeChip('All categories', 'all', 'category'));
-  CATEGORIES.forEach(function (cat) {
-    categoryChips.appendChild(makeChip(cat, cat, 'category'));
-  });
-
-  budgetChips.appendChild(makeChip('Any budget', 'all', 'budget'));
-  BUDGETS.forEach(function (budget, i) {
-    budgetChips.appendChild(makeChip(budget.label, String(i), 'budget'));
-  });
+function sellerText(bike) {
+  return bike.seller === 'dealer' ? 'Verified Dealer' : 'Private Seller';
 }
 
-/* Put the "on" class on the chosen buttons. */
-function paintChips() {
-  document.querySelectorAll('.chip').forEach(function (chip) {
-    var on = state[chip.dataset.group] === chip.dataset.value;
-    chip.classList.toggle('on', on);
-  });
-
-  var anyFilter = state.brand !== 'all' || state.category !== 'all' ||
-                  state.budget !== 'all' || state.min !== '' || state.max !== '';
-  clearBtn.hidden = !anyFilter;
+/* SBS-001, SBS-002 ... */
+function stockNo(bike) {
+  return 'SBS-' + String(BIKES.indexOf(bike) + 1).padStart(3, '0');
 }
 
-/* ---------- 3. Working out which bikes to show ---------- */
-
-function chosenBikes() {
-  var list = BIKES.filter(function (bike) {
-    if (state.brand !== 'all' && bike.brand !== state.brand) return false;
-    if (state.category !== 'all' && bike.category !== state.category) return false;
-
-    if (state.budget !== 'all') {
-      var group = BUDGETS[Number(state.budget)];
-      if (group.min && bike.price < group.min) return false;
-      if (group.max && bike.price >= group.max) return false;
-    }
-
-    if (state.min !== '' && bike.price < Number(state.min)) return false;
-    if (state.max !== '' && bike.price > Number(state.max)) return false;
-
-    return true;
-  });
-
-  list.sort(function (a, b) {
-    if (state.sort === 'low') return a.price - b.price;
-    if (state.sort === 'high') return b.price - a.price;
-    return b.year - a.year;          /* newest first */
-  });
-
-  return list;
+function specCell(key, value) {
+  return '<div class="spec-cell">' +
+           '<span class="spec-key">' + key + '</span>' +
+           '<span class="spec-val">' + value + '</span>' +
+         '</div>';
 }
 
-/* ---------- Drawing the cards ---------- */
-
-var bikeGrid = document.getElementById('bikeGrid');
-var emptyMsg = document.getElementById('emptyMsg');
-var listCount = document.getElementById('listCount');
+/* ---------- One bike card (used on the home page and the Bikes page) ---------- */
 
 function cardHTML(bike) {
-  var seller = bike.seller === 'dealer' ? 'Verified Dealer' : 'Private Seller';
-  var tagClass = bike.seller === 'dealer' ? 'bike-tag' : 'bike-tag private';
-  var tagIcon = bike.seller === 'dealer' ? 'i-shield' : 'i-user';
+  var isDealer = bike.seller === 'dealer';
 
   return '' +
     '<article class="bike">' +
-      '<div class="bike-photo">' +
+      '<a class="bike-photo" href="bike.html?id=' + bike.id + '">' +
         '<img src="' + bike.image + '" alt="' + bike.brand + ' ' + bike.model + '" loading="lazy">' +
-        '<span class="' + tagClass + '">' + icon(tagIcon) + seller + '</span>' +
-      '</div>' +
+        '<span class="bike-tag' + (isDealer ? '' : ' private') + '">' +
+          icon(isDealer ? 'i-shield' : 'i-user') + sellerText(bike) +
+        '</span>' +
+      '</a>' +
       '<div class="bike-body">' +
         '<div>' +
           '<p class="bike-brand">' + bike.brand + '</p>' +
-          '<h3 class="bike-model">' + bike.model + '</h3>' +
+          '<h3 class="bike-model"><a href="bike.html?id=' + bike.id + '">' + bike.model + '</a></h3>' +
           '<p class="bike-where">' + bike.year + ' · ' + bike.location + '</p>' +
         '</div>' +
         '<ul class="specs">' +
@@ -163,169 +71,321 @@ function cardHTML(bike) {
             '<p class="bike-price">' + rupees(bike.price) + '</p>' +
             '<span class="bike-price-note">Asking price</span>' +
           '</div>' +
-          '<button class="view-btn" type="button" data-id="' + bike.id + '">' +
-            'View' + icon('i-arrow') +
-          '</button>' +
+          '<a class="view-btn" href="bike.html?id=' + bike.id + '">View' + icon('i-arrow') + '</a>' +
         '</div>' +
       '</div>' +
     '</article>';
 }
 
-function draw() {
-  var list = chosenBikes();
+/* ============================================================
+   1. The home page
+   ============================================================ */
 
-  bikeGrid.innerHTML = list.map(cardHTML).join('');
-  emptyMsg.hidden = list.length > 0;
-  listCount.textContent = list.length === 1 ? '1 machine' : list.length + ' machines';
+var featuredGrid = document.getElementById('featuredGrid');
 
-  /* every "View" button opens the pop-up */
-  bikeGrid.querySelectorAll('.view-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      openBike(btn.dataset.id);
+if (featuredGrid) {
+  var featured = BIKES.filter(function (bike) { return bike.featured; }).slice(0, 8);
+  if (featured.length === 0) featured = BIKES.slice(0, 8);
+
+  featuredGrid.innerHTML = featured.map(cardHTML).join('');
+
+  var statBikes = document.getElementById('statBikes');
+  var statBrands = document.getElementById('statBrands');
+  if (statBikes) statBikes.textContent = BIKES.length;
+  if (statBrands) statBrands.textContent = BRANDS.length;
+
+  var brandTiles = document.getElementById('brandTiles');
+  if (brandTiles) {
+    brandTiles.innerHTML = BRANDS.map(function (brand) {
+      var count = BIKES.filter(function (b) { return b.brand === brand; }).length;
+      return '<a class="tile" href="bikes.html?brand=' + encodeURIComponent(brand) + '">' +
+               icon('i-bike') +
+               '<span class="tile-name">' + brand + '</span>' +
+               '<span class="tile-count">' + count + (count === 1 ? ' bike' : ' bikes') + '</span>' +
+             '</a>';
+    }).join('');
+  }
+
+  /* The search box sends the visitor to the Bikes page with the choice in the address. */
+  var homeSearch = document.getElementById('homeSearch');
+  var heroBrand = document.getElementById('heroBrand');
+
+  /* fill the brand menu from the bike list */
+  if (heroBrand) {
+    BRANDS.forEach(function (brand) {
+      var option = document.createElement('option');
+      option.value = brand;
+      option.textContent = brand;
+      heroBrand.appendChild(option);
     });
+  }
+
+  if (homeSearch) {
+    homeSearch.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var brand = document.getElementById('heroBrand').value;
+      var min = document.getElementById('heroMin').value.trim();
+      var max = document.getElementById('heroMax').value.trim();
+
+      var query = [];
+      if (brand !== 'all') query.push('brand=' + encodeURIComponent(brand));
+      if (min !== '') query.push('min=' + encodeURIComponent(min));
+      if (max !== '') query.push('max=' + encodeURIComponent(max));
+
+      window.location.href = 'bikes.html' + (query.length ? '?' + query.join('&') : '');
+    });
+  }
+}
+
+/* ============================================================
+   2. The Bikes page (browse, filter, sort)
+   ============================================================ */
+
+var bikeGrid = document.getElementById('bikeGrid');
+
+if (bikeGrid) {
+
+  var state = { brand: 'all', category: 'all', budget: 'all', sort: 'newest', min: '', max: '' };
+
+  /* Read the choice that came from the home page search box. */
+  var params = new URLSearchParams(window.location.search);
+  if (params.get('brand')) state.brand = params.get('brand');
+  if (params.get('category')) state.category = params.get('category');
+  if (params.get('min')) state.min = params.get('min');
+  if (params.get('max')) state.max = params.get('max');
+  if (params.get('sort')) state.sort = params.get('sort');
+
+  var brandChips = document.getElementById('brandChips');
+  var categoryChips = document.getElementById('categoryChips');
+  var budgetChips = document.getElementById('budgetChips');
+  var clearBtn = document.getElementById('clearBtn');
+  var emptyMsg = document.getElementById('emptyMsg');
+  var listCount = document.getElementById('listCount');
+  var sortBy = document.getElementById('sortBy');
+  var pageTitle = document.getElementById('bikesTitle');
+  var pageSub = document.getElementById('bikesSub');
+
+  function makeChip(label, value, group) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = label;
+    b.dataset.group = group;
+    b.dataset.value = value;
+    b.addEventListener('click', function () {
+      state[group] = value;
+      if (group === 'brand') state.min = '', state.max = '';
+      paintChips();
+      draw();
+    });
+    return b;
+  }
+
+  function buildChips() {
+    brandChips.appendChild(makeChip('All brands', 'all', 'brand'));
+    BRANDS.forEach(function (brand) { brandChips.appendChild(makeChip(brand, brand, 'brand')); });
+
+    categoryChips.appendChild(makeChip('All categories', 'all', 'category'));
+    CATEGORIES.forEach(function (cat) { categoryChips.appendChild(makeChip(cat, cat, 'category')); });
+
+    budgetChips.appendChild(makeChip('Any budget', 'all', 'budget'));
+    BUDGETS.forEach(function (budget, i) {
+      budgetChips.appendChild(makeChip(budget.label, String(i), 'budget'));
+    });
+  }
+
+  function paintChips() {
+    document.querySelectorAll('.chip').forEach(function (chip) {
+      chip.classList.toggle('on', state[chip.dataset.group] === chip.dataset.value);
+    });
+
+    var anyFilter = state.brand !== 'all' || state.category !== 'all' ||
+                    state.budget !== 'all' || state.min !== '' || state.max !== '';
+    clearBtn.hidden = !anyFilter;
+
+    if (pageTitle) {
+      pageTitle.innerHTML = state.brand === 'all'
+        ? 'Browse the <span class="gold">listings</span>'
+        : state.brand + ' <span class="gold">listings</span>';
+    }
+    if (pageSub) {
+      pageSub.textContent = state.brand === 'all'
+        ? 'Pick a brand, a category or a budget. The list changes as you choose.'
+        : 'Every ' + state.brand + ' we have in the garage right now.';
+    }
+  }
+
+  function chosenBikes() {
+    var list = BIKES.filter(function (bike) {
+      if (state.brand !== 'all' && bike.brand !== state.brand) return false;
+      if (state.category !== 'all' && bike.category !== state.category) return false;
+
+      if (state.budget !== 'all') {
+        var group = BUDGETS[Number(state.budget)];
+        if (group.min && bike.price < group.min) return false;
+        if (group.max && bike.price >= group.max) return false;
+      }
+
+      if (state.min !== '' && bike.price < Number(state.min)) return false;
+      if (state.max !== '' && bike.price > Number(state.max)) return false;
+
+      return true;
+    });
+
+    list.sort(function (a, b) {
+      if (state.sort === 'low') return a.price - b.price;
+      if (state.sort === 'high') return b.price - a.price;
+      return b.year - a.year;
+    });
+
+    return list;
+  }
+
+  function draw() {
+    var list = chosenBikes();
+    bikeGrid.innerHTML = list.map(cardHTML).join('');
+    emptyMsg.hidden = list.length > 0;
+    listCount.textContent = list.length === 1 ? '1 machine' : list.length + ' machines';
+  }
+
+  sortBy.value = state.sort;
+  sortBy.addEventListener('change', function () { state.sort = sortBy.value; draw(); });
+
+  clearBtn.addEventListener('click', function () {
+    state.brand = 'all';
+    state.category = 'all';
+    state.budget = 'all';
+    state.min = '';
+    state.max = '';
+    paintChips();
+    draw();
+    window.history.replaceState({}, '', 'bikes.html');
   });
+
+  buildChips();
+  paintChips();
+  draw();
 }
 
-/* ---------- 4. The details pop-up ---------- */
+/* ============================================================
+   3. One bike's own page  (bike.html?id=...)
+   ============================================================ */
 
-var modal = document.getElementById('modal');
-var modalBody = document.getElementById('modalBody');
-var modalClose = document.getElementById('modalClose');
-var lastFocused = null;
+var detailBox = document.getElementById('bikeDetail');
 
-function row(key, value) {
-  return '<div class="spec-cell">' +
-           '<span class="spec-key">' + key + '</span>' +
-           '<span class="spec-val">' + value + '</span>' +
-         '</div>';
-}
+if (detailBox) {
+  var wanted = new URLSearchParams(window.location.search).get('id');
+  var bike = bikeById(wanted);
 
-function openBike(id) {
-  var bike = BIKES.filter(function (b) { return b.id === id; })[0];
-  if (!bike) return;
+  if (!bike) {
+    detailBox.innerHTML = '' +
+      '<p class="empty">' + icon('i-info') +
+        'We could not find that bike. <a href="bikes.html" style="color:var(--gold)">See all bikes</a>' +
+      '</p>';
+  } else {
+    document.title = bike.brand + ' ' + bike.model + ' — The Superbike Standard';
 
-  var seller = bike.seller === 'dealer' ? 'Verified Dealer' : 'Private Seller';
-  var stock = 'SBS-' + String(BIKES.indexOf(bike) + 1).padStart(3, '0');
+    var similar = BIKES.filter(function (b) {
+      return b.id !== bike.id && (b.brand === bike.brand || b.category === bike.category);
+    }).slice(0, 4);
 
-  modalBody.innerHTML = '' +
-    '<div class="modal-photo">' +
-      '<img src="' + bike.image + '" alt="' + bike.brand + ' ' + bike.model + '">' +
-    '</div>' +
-    '<div class="modal-body">' +
-      '<p class="modal-brand">' + bike.brand + '</p>' +
-      '<h2 class="modal-title" id="modalTitle">' + bike.model + '</h2>' +
-      '<p class="modal-where">' + bike.year + ' · ' + bike.location + ' · ' + seller + '</p>' +
-
-      '<p class="modal-price">' + rupees(bike.price) +
-        '<small>Asking price · ' + bike.owners + '</small>' +
+    detailBox.innerHTML = '' +
+      '<p class="crumbs">' +
+        '<a href="index.html">Home</a><span>/</span>' +
+        '<a href="bikes.html">Bikes</a><span>/</span>' +
+        '<a href="bikes.html?brand=' + encodeURIComponent(bike.brand) + '">' + bike.brand + '</a>' +
+        '<span>/</span>' + bike.model +
       '</p>' +
 
-      '<div class="spec-grid">' +
-        row('Year', bike.year) +
-        row('Kilometres', number(bike.km) + ' km') +
-        row('Engine', bike.engine) +
-        row('Power', bike.power) +
-        row('Category', bike.category) +
-        row('Colour', bike.colour) +
-        row('Registration', bike.reg) +
-        row('Seller', seller) +
-        row('Stock No.', stock) +
+      '<div class="detail-grid">' +
+        '<div>' +
+          '<div class="detail-photo">' +
+            '<img src="' + bike.image + '" alt="' + bike.brand + ' ' + bike.model + '">' +
+          '</div>' +
+          '<p class="detail-note" style="margin-top:22px">' + bike.note + '</p>' +
+        '</div>' +
+
+        '<aside class="detail-side">' +
+          '<p class="detail-brand">' + bike.brand + '</p>' +
+          '<h1 class="detail-title">' + bike.model + '</h1>' +
+          '<p class="detail-where">' + bike.year + ' · ' + bike.location + ' · ' + sellerText(bike) + '</p>' +
+
+          '<div class="price-panel">' +
+            '<p class="price-big">' + rupees(bike.price) + '</p>' +
+            '<span class="price-small">Asking price · ' + bike.owners + '</span>' +
+          '</div>' +
+
+          '<div class="spec-grid">' +
+            specCell('Year', bike.year) +
+            specCell('Kilometres', number(bike.km) + ' km') +
+            specCell('Engine', bike.engine) +
+            specCell('Power', bike.power) +
+            specCell('Category', bike.category) +
+            specCell('Colour', bike.colour) +
+            specCell('Registration', bike.reg) +
+            specCell('Stock No.', stockNo(bike)) +
+          '</div>' +
+
+          '<div class="detail-actions">' +
+            '<a class="btn" href="contact.html?bike=' + encodeURIComponent(bike.brand + ' ' + bike.model) + '">' +
+              icon('i-message') + 'Contact Seller</a>' +
+            '<a class="btn btn-line" href="sell.html">' + icon('i-tag') + 'Sell Yours</a>' +
+          '</div>' +
+
+          '<p class="seller-line">' + icon('i-shield') + 'Checked by The Superbike Standard</p>' +
+        '</aside>' +
       '</div>' +
 
-      '<p class="modal-note">' + bike.note + '</p>' +
+      (similar.length ? '' +
+        '<div class="section" style="padding-bottom:0">' +
+          '<div class="head-row">' +
+            '<div>' +
+              '<p class="eyebrow">' + icon('i-bike') + 'You may also like</p>' +
+              '<h2 class="section-title" style="font-size:clamp(22px,5vw,34px)">Similar <span class="gold">machines</span></h2>' +
+            '</div>' +
+            '<a class="btn btn-line" href="bikes.html">See all bikes' + icon('i-arrow') + '</a>' +
+          '</div>' +
+          '<div class="grid">' + similar.map(cardHTML).join('') + '</div>' +
+        '</div>'
+      : '');
+  }
+}
 
-      '<div class="modal-actions">' +
-        '<a class="btn" href="#browse" id="modalContact">' + icon('i-message') + 'Contact Seller</a>' +
-        '<button class="btn btn-line" type="button" id="modalSave">' + icon('i-check') + 'Save This Bike</button>' +
-      '</div>' +
-    '</div>';
+/* ============================================================
+   4. The two forms (sell a bike, contact us)
+   ------------------------------------------------------------
+   There is no server, so the form does not really send anything.
+   It only shows a thank-you message. Say so on the page.
+   ============================================================ */
 
-  lastFocused = document.activeElement;
-  modal.hidden = false;
-  document.body.style.overflow = 'hidden';
-  modalClose.focus();
+function wireForm(formId, boxId) {
+  var form = document.getElementById(formId);
+  var box = document.getElementById(boxId);
+  if (!form || !box) return;
 
-  /* This is a demo, so the buttons only say thank you. */
-  document.getElementById('modalContact').addEventListener('click', function (e) {
-    e.preventDefault();
-    this.innerHTML = icon('i-check') + 'Message Sent (demo)';
-  });
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-  document.getElementById('modalSave').addEventListener('click', function () {
-    this.innerHTML = icon('i-check') + 'Saved';
+    var name = (document.getElementById(formId + 'Name') || {}).value || 'there';
+
+    box.innerHTML = '' +
+      '<span class="icon">' + icon('i-check') + '</span>' +
+      '<h3>Thank you, ' + name.trim().split(' ')[0] + '!</h3>' +
+      '<p>This is a demo site, so nothing was really sent. Your details stayed in this page only.</p>';
+
+    box.hidden = false;
+    form.hidden = true;
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 }
 
-function closeBike() {
-  modal.hidden = true;
-  document.body.style.overflow = '';
-  if (lastFocused) lastFocused.focus();
+wireForm('sellForm', 'sellSent');
+wireForm('contactForm', 'contactSent');
+
+/* If the visitor came from a bike page, put that bike in the message box. */
+var contactBike = document.getElementById('contactBike');
+if (contactBike) {
+  var asked = new URLSearchParams(window.location.search).get('bike');
+  if (asked) contactBike.value = 'I am asking about the ' + asked + '.';
 }
-
-modalClose.addEventListener('click', closeBike);
-
-modal.addEventListener('click', function (event) {
-  if (event.target === modal) closeBike();
-});
-
-document.addEventListener('keydown', function (event) {
-  if (event.key === 'Escape' && !modal.hidden) closeBike();
-});
-
-/* ---------- 5. The search box and the sort menu ---------- */
-
-var searchForm = document.getElementById('searchForm');
-var heroBrand = document.getElementById('heroBrand');
-var heroMin = document.getElementById('heroMin');
-var heroMax = document.getElementById('heroMax');
-var sortBy = document.getElementById('sortBy');
-
-/* fill the brand menu from the bike list */
-BRANDS.forEach(function (brand) {
-  var option = document.createElement('option');
-  option.value = brand;
-  option.textContent = brand;
-  heroBrand.appendChild(option);
-});
-
-searchForm.addEventListener('submit', function (event) {
-  event.preventDefault();
-
-  state.brand = heroBrand.value;
-  state.min = heroMin.value.trim();
-  state.max = heroMax.value.trim();
-  state.budget = 'all';        /* the price boxes win over the budget buttons */
-  state.category = 'all';
-
-  paintChips();
-  draw();
-
-  document.getElementById('browse').scrollIntoView({ behavior: 'smooth' });
-});
-
-sortBy.addEventListener('change', function () {
-  state.sort = sortBy.value;
-  draw();
-});
-
-clearBtn.addEventListener('click', function () {
-  state.brand = 'all';
-  state.category = 'all';
-  state.budget = 'all';
-  state.min = '';
-  state.max = '';
-  heroBrand.value = 'all';
-  heroMin.value = '';
-  heroMax.value = '';
-  paintChips();
-  draw();
-});
-
-/* ---------- Start the page ---------- */
-
-document.getElementById('statBikes').textContent = BIKES.length;
-document.getElementById('statBrands').textContent = BRANDS.length;
-
-buildChips();
-paintChips();
-draw();
