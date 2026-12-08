@@ -259,8 +259,14 @@ body {
 /* each line sits under the one above it */
 .hero-line { display: block; }
 
-/* "Dream Ride" is the big line */
-.hero-big { font-size: 1.5em; }
+/* "Dream Ride" is the big line — twice the size of the line above it */
+.hero-big { font-size: 2em; }
+
+/* On a narrow phone, twice the size is too wide, so both lines
+   shrink a little. The big line stays twice the small one. */
+@media (max-width: 520px) {
+  .hero-title { font-size: 6.2vw; }
+}
 
 .hero-sub {
   max-width: 520px;
