@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Superbike Standard — Buy and Sell Pre-Owned Superbikes</title>
+<meta name="description" content="Browse pre-owned superbikes by brand, by category and by budget. Verified dealers and private sellers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+
+<!-- Every icon is drawn once here, then used many times with <use href="#name"> -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-bike" viewBox="0 0 24 24">
+    <circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/>
+    <path d="M9 16.5h6"/><path d="M15 16.5l-2.2-7H10"/>
+    <path d="M12.8 9.5h3.4l2.3 7"/><path d="M10 9.5 8 13"/><path d="M13.5 6.5h3"/>
+  </symbol>
+  <symbol id="i-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+  </symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24">
+    <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+    <path d="m9 12 2 2 4-4"/>
+  </symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+  </symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24">
+    <path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/>
+    <circle cx="7.5" cy="7.5" r="1"/>
+  </symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24">
+    <path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>
+  </symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24">
+    <path d="M20 10c0 5-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 15 4 10a8 8 0 0 1 16 0"/>
+    <circle cx="12" cy="10" r="3"/>
+  </symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24">
+    <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>
+  </symbol>
+  <symbol id="i-user" viewBox="0 0 24 24">
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+  </symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24">
+    <path d="M13 2 4 14h7l-1 8 9-12h-7z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+  </symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24">
+    <path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/>
+    <path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/>
+  </symbol>
+</svg>
+
+<!-- ---------- Header ---------- -->
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark"><svg class="icon"><use href="#i-bike"/></svg></span>
+      <span class="brand-text">The Superbike <em>Standard</em></span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="siteNav">
+      <a href="#browse">Bikes</a>
+      <a href="#trust">Why Us</a>
+      <a href="#sell">Sell With Us</a>
+      <a class="nav-cta" href="#sell">Sell Your Bike</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ---------- 1. Hero ---------- -->
+  <section class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="shell hero-inner">
+      <p class="eyebrow"><svg class="icon"><use href="#i-bolt"/></svg> Pre-Owned Superbikes</p>
+      <h1 class="hero-title">Buy and sell<br><span class="gold">exceptional</span> superbikes</h1>
+      <p class="hero-sub">The best place to buy and sell exceptional motorcycles.</p>
+
+      <form class="search" id="searchForm">
+        <label class="field">
+          <span class="field-label">Brand</span>
+          <select id="heroBrand">
+            <option value="all">All brands</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Min price (₹)</span>
+          <input type="number" id="heroMin" inputmode="numeric" placeholder="0" min="0" step="10000">
+        </label>
+        <label class="field">
+          <span class="field-label">Max price (₹)</span>
+          <input type="number" id="heroMax" inputmode="numeric" placeholder="4000000" min="0" step="10000">
+        </label>
+        <button class="btn btn-gold" type="submit">
+          <svg class="icon"><use href="#i-search"/></svg> Search Now
+        </button>
+      </form>
+
+      <div class="hero-stats">
+        <div class="hstat">
+          <span class="hstat-num" id="statBikes">12</span>
+          <span class="hstat-label">Bikes Listed</span>
+        </div>
+        <div class="hstat-line" aria-hidden="true"></div>
+        <div class="hstat">
+          <span class="hstat-num" id="statBrands">6</span>
+          <span class="hstat-label">Brands</span>
+        </div>
+        <div class="hstat-line" aria-hidden="true"></div>
+        <div class="hstat">
+          <span class="hstat-num">24/7</span>
+          <span class="hstat-label">Secure Registry</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 2. Browse: filters + list ---------- -->
+  <section class="section" id="browse">
+    <div class="shell">
+
+      <div class="section-head">
+        <p class="eyebrow"><svg class="icon"><use href="#i-sliders"/></svg> The Garage</p>
+        <h2 class="section-title">Browse the listings</h2>
+        <p class="section-sub">Pick a brand, a category or a budget. The list changes as you choose.</p>
+      </div>
+
+      <div class="filter-box">
+        <div class="filter-row" id="brands">
+          <span class="filter-label">By Brand</span>
+          <div class="chips" id="brandChips"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">By Category</span>
+          <div class="chips" id="categoryChips"></div>
+        </div>
+        <div class="filter-row" id="budget">
+          <span class="filter-label">By Budget</span>
+          <div class="chips" id="budgetChips"></div>
+        </div>
+        <button class="clear-btn" id="clearBtn" type="button" hidden>Clear all filters</button>
+      </div>
+
+      <div class="list-bar">
+        <p class="list-count" id="listCount">12 machines</p>
+        <label class="sort">
+          <span>Sort</span>
+          <select id="sortBy">
+            <option value="newest">Newest first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid" id="bikeGrid"></div>
+
+      <p class="empty" id="emptyMsg" hidden>
+        <svg class="icon"><use href="#i-search"/></svg>
+        No bikes match. Try another brand or budget.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ---------- 3. Why trust us ---------- -->
+  <section class="section section-dark" id="trust">
+    <div class="shell">
+      <div class="section-head">
+        <p class="eyebrow"><svg class="icon"><use href="#i-shield"/></svg> Why Trust Us?</p>
+        <h2 class="section-title">Safe and <span class="gold">secure</span></h2>
+        <p class="section-sub">Every bike and every seller is checked before it goes live.</p>
+      </div>
+
+      <div class="cards-3">
+        <article class="tcard">
+          <span class="tcard-icon"><svg class="icon"><use href="#i-user"/></svg></span>
+          <h3 class="tcard-title">Trusted Sellers</h3>
+          <p class="tcard-text">We check the identity of every seller before they can list a bike.</p>
+          <ul class="ticks">
+            <li>Identity checks</li>
+            <li>Showroom verification</li>
+            <li>Verified badge on the listing</li>
+          </ul>
+        </article>
+
+        <article class="tcard">
+          <span class="tcard-icon"><svg class="icon"><use href="#i-wrench"/></svg></span>
+          <h3 class="tcard-title">Expert Checks</h3>
+          <p class="tcard-text">A trained mechanic goes over the bike and writes down what they find.</p>
+          <ul class="ticks">
+            <li>Professional audit</li>
+            <li>Service history check</li>
+            <li>Accident and repair report</li>
+          </ul>
+        </article>
+
+        <article class="tcard">
+          <span class="tcard-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <h3 class="tcard-title">Secure Buying</h3>
+          <p class="tcard-text">Talk to the seller inside the app. No phone number needed until you are ready.</p>
+          <ul class="ticks">
+            <li>Safe messaging</li>
+            <li>Fraud prevention</li>
+            <li>Paperwork help</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- 4. Sell with us ---------- -->
+  <section class="section" id="sell">
+    <div class="shell sell-grid">
+      <div class="sell-text">
+        <p class="eyebrow"><svg class="icon"><use href="#i-tag"/></svg> Sell With Us</p>
+        <h2 class="section-title">Reach more<br><span class="gold">buyers</span></h2>
+        <p class="section-sub">Everything a seller needs to move a bike quickly.</p>
+
+        <div class="sell-features">
+          <div class="feat">
+            <span class="feat-icon"><svg class="icon"><use href="#i-bike"/></svg></span>
+            <div>
+              <h4>Easy Listing</h4>
+              <p>Add your bike in a few minutes. Photos, price and details.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-icon"><svg class="icon"><use href="#i-message"/></svg></span>
+            <div>
+              <h4>Inquiry Manager</h4>
+              <p>Answer buyers in one place instead of ten chats.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-icon"><svg class="icon"><use href="#i-gauge"/></svg></span>
+            <div>
+              <h4>View Stats</h4>
+              <p>See how many people looked at your bike this week.</p>
+            </div>
+          </div>
+          <div class="feat">
+            <span class="feat-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <div>
+              <h4>Verified Badge</h4>
+              <p>Sellers who pass our checks get a badge buyers trust.</p>
+            </div>
+          </div>
+        </div>
+
+        <a class="btn btn-gold" href="#browse">
+          <svg class="icon"><use href="#i-tag"/></svg> List Your Bike
+        </a>
+      </div>
+
+      <div class="sell-art" aria-hidden="true">
+        <div class="art-bar"></div>
+        <div class="art-row">
+          <div class="art-box"></div><div class="art-box"></div><div class="art-box"></div>
+        </div>
+        <div class="art-line"></div>
+        <div class="art-line short"></div>
+        <div class="art-line"></div>
+        <div class="art-photo"></div>
+        <div class="art-badge">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          <span>Dealer Dashboard</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ---------- Footer ---------- -->
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <a class="brand footer-brand" href="#top">
+      <span class="brand-mark"><svg class="icon"><use href="#i-bike"/></svg></span>
+      <span class="brand-text">The Superbike <em>Standard</em></span>
+    </a>
+    <p class="footer-line">Buy and sell pre-owned superbikes.</p>
+    <p class="footer-small">Demo listings for a college project. The bike photos are placeholders, not the bikes for sale.</p>
+    <p class="footer-small">© 2026 The Superbike Standard</p>
+  </div>
+</footer>
+
+<!-- ---------- Bike details pop-up ---------- -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close">
+      <svg class="icon"><use href="#i-x"/></svg>
+    </button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script src="bikes.js?v=1"></script>
+<script src="script.js?v=1"></script>
+</body>
+</html>
