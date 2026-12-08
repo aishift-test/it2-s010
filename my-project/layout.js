@@ -60,8 +60,7 @@ function buildHeader() {
   '<header class="site-header">' +
     '<div class="shell header-inner">' +
       '<a class="brand" href="index.html" aria-label="The Superbike Standard — home">' +
-        '<span class="brand-mark"><svg class="icon"><use href="#i-bike"/></svg></span>' +
-        '<span class="brand-text">The Superbike <em>Standard</em></span>' +
+        '<img class="brand-logo" src="img/logo.png" alt="The Superbike Standard" width="816" height="300">' +
       '</a>' +
       '<button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">' +
         '<span></span><span></span><span></span>' +
@@ -79,8 +78,7 @@ function buildFooter() {
   '<footer class="site-footer">' +
     '<div class="shell footer-inner">' +
       '<a class="brand footer-brand" href="index.html">' +
-        '<span class="brand-mark"><svg class="icon"><use href="#i-bike"/></svg></span>' +
-        '<span class="brand-text">The Superbike <em>Standard</em></span>' +
+        '<img class="brand-logo footer-logo" src="img/logo.png" alt="The Superbike Standard" width="816" height="300">' +
       '</a>' +
       '<p class="footer-line">Buy and sell pre-owned superbikes.</p>' +
       '<nav class="footer-links">' +
