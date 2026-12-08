@@ -95,11 +95,52 @@
     var go = bar.querySelector('.install-go');
     if (go) {
       go.addEventListener('click', function () {
-        if (!deferred) return;
-        deferred.prompt();
-        deferred.userChoice.then(function () { deferred = null; hide(false); });
+        /* No saved browser event? Then we cannot open the install box
+           ourselves. Show the two taps instead of doing nothing. */
+        if (!deferred) { showSteps(); return; }
+
+        /* The browser only lets us use the event once, so take it now. */
+        var event = deferred;
+        deferred = null;
+
+        try {
+          event.prompt();
+        } catch (e) {
+          showSteps();
+          return;
+        }
+
+        event.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') {
+            hide(true);
+          } else {
+            /* The person said no, or closed the box. Do not just
+               disappear - tell them how to do it by hand. */
+            showSteps();
+          }
+        }).catch(function () {
+          showSteps();
+        });
       });
     }
+  }
+
+  /* Change the bar into the two taps the person must do themselves. */
+  function showSteps() {
+    if (!bar) return;
+
+    var text = bar.querySelector('.install-text');
+    if (text) {
+      text.innerHTML = '' +
+        '<strong>Two taps to install</strong>' +
+        '<span>' + (isiOS
+          ? 'Tap <b>Share</b>, then <b>Add to Home Screen</b>.'
+          : 'Tap the <b>&#8942;</b> menu at the top, then <b>Add to Home screen</b>.') +
+        '</span>';
+    }
+
+    var go = bar.querySelector('.install-go');
+    if (go) go.parentNode.removeChild(go);
   }
 
   function hide(remember) {

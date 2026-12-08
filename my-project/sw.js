@@ -11,7 +11,7 @@
    tells every phone to throw away the old copies.
    ============================================================ */
 
-var VERSION = 'v1';
+var VERSION = 'v2';
 var CACHE = 'superbike-' + VERSION;
 
 /* Everything the app needs to open with no internet at all. */
@@ -24,11 +24,11 @@ var SHELL = [
   './about.html',
   './contact.html',
   './credits.html',
-  './styles.css?v=8',
-  './bikes.js?v=8',
-  './layout.js?v=8',
-  './script.js?v=8',
-  './pwa.js?v=8',
+  './styles.css?v=9',
+  './bikes.js?v=9',
+  './layout.js?v=9',
+  './script.js?v=9',
+  './pwa.js?v=9',
   './manifest.webmanifest',
   './img/logo.png',
   './img/favicon.png',
