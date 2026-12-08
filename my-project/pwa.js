@@ -107,7 +107,9 @@
     if (bar) { paint(); return; }
 
     bar = document.createElement('div');
-    bar.className = 'install-bar';
+    /* On an iPhone the Share button sits at the bottom of the screen,
+       so a bar down there would cover it. Show the bar at the top. */
+    bar.className = 'install-bar' + (isiOS ? ' top' : '');
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Install this app');
     document.body.appendChild(bar);
@@ -167,7 +169,8 @@
     }
     if (isiOS) {
       return '<strong>Add it to your Home Screen</strong>' +
-             '<span>Tap <b>Share</b> at the bottom, then <b>Add to Home Screen</b>.</span>';
+             '<span>Tap <b>Share</b> (the box with the up arrow). In the list that ' +
+             'opens, <b>scroll down</b>, then tap <b>Add to Home Screen</b>.</span>';
     }
     if (isDesktop) {
       return '<strong>Install the app</strong>' +

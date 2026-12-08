@@ -1267,7 +1267,7 @@ body {
 .install-bar {
   position: fixed;
   left: 50%;
-  bottom: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 90;
   width: min(520px, calc(100% - 24px));
   display: flex;
@@ -1284,6 +1284,17 @@ body {
 }
 
 .install-bar.in { transform: translate(-50%, 0); opacity: 1; }
+
+/* On an iPhone the Share button is in the bar at the bottom of the
+   screen. A bar down there would sit on top of it, so on an iPhone
+   we show this bar at the TOP instead, just under the menu. */
+.install-bar.top {
+  top: calc(80px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+  transform: translate(-50%, -160%);
+}
+
+.install-bar.top.in { transform: translate(-50%, 0); }
 
 .install-icon {
   flex: 0 0 auto;
